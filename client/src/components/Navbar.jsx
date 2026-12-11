@@ -13,12 +13,12 @@ function Navbar() {
 
       <div className="navbar-links">
         <Link to="/">Catalogue</Link>
-<Link to="/reading-list">
-  Reading List ({readingList.length})
-</Link>
-<Link to="/space-booking">Book a Space</Link>
-<Link to="/login">Login</Link>
-<Link to="/register">Register</Link>
+        <Link to="/reading-list">
+          Reading List ({readingList.length})
+        </Link>
+        <Link to="/space-booking">Book a Space</Link>
+        <Link to="/login">Login</Link>
+        <Link to="/register">Register</Link>
       </div>
     </nav>
   );

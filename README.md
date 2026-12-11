@@ -26,6 +26,7 @@ A full-stack Library Management System built with **React, NestJS, Prisma ORM an
 ## Technology Stack
 
 ### Frontend
+
 - React
 - Vite
 - JavaScript
@@ -33,6 +34,7 @@ A full-stack Library Management System built with **React, NestJS, Prisma ORM an
 - React Context API
 
 ### Backend
+
 - Node.js
 - NestJS
 - TypeScript
@@ -42,27 +44,47 @@ A full-stack Library Management System built with **React, NestJS, Prisma ORM an
 - bcrypt
 
 ### Database
+
 - PostgreSQL
 - Neon Database
 
 ### Deployment
+
 - Vercel – Frontend hosting
 - Render – Backend hosting
 - Neon – Cloud PostgreSQL database
 
 ## Screenshots
 
-Application screenshots demonstrating the main features will be included below.
+## Application Screenshots
 
-Add your screenshots to a `docs/screenshots/` directory in the repository.
+### Homepage and Book Catalogue
 
-Suggested screenshots:
-- Homepage and book catalogue
-- Login and registration pages
-- Reading list
-- Borrowing request functionality
-- Space booking page
-- Librarian dashboard or management features
+![Homepage](docs/screenshots/homepage.png)
+
+### Login
+
+![Login](docs/screenshots/login.png)
+
+### Registration
+
+![Registration](docs/screenshots/register.png)
+
+### Reading List
+
+![Reading List](docs/screenshots/reading-list.png)
+
+### Space Booking
+
+![Space Booking](docs/screenshots/space-booking.png)
+
+### Borrowing Requests
+
+![Borrowing Request](docs/screenshots/borrowing-request.png)
+
+### Librarian Management
+
+![Librarian Management](docs/screenshots/librarian-dashboard.png)
 
 ## Installation and Setup
 
