@@ -1,6 +1,6 @@
 
 import { useState, useEffect, useCallback } from 'react';
-import SearchBar from '../components/SearchBar';
+import SearchBar from '../components/SearchBar.jsx';
 import BookGrid from '../components/BookGrid.jsx';
 
 function HomePage() {
