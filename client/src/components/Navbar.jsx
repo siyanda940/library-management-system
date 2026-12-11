@@ -1,0 +1,25 @@
+
+import { Link } from 'react-router-dom';
+import { useReadingList } from '../context/ReadingListContext.jsx';
+
+function Navbar() {
+  const { readingList } = useReadingList();
+
+  return (
+    <nav className="navbar">
+      <Link to="/" className="navbar-brand">
+        My Library
+      </Link>
+
+      <div className="navbar-links">
+        <Link to="/">Catalogue</Link>
+<span>Reading List ({readingList.length})</span>
+<Link to="/space-booking">Book a Space</Link>
+<Link to="/login">Login</Link>
+<Link to="/register">Register</Link>
+      </div>
+    </nav>
+  );
+}
+
+export default Navbar;
