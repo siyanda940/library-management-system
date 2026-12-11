@@ -58,7 +58,41 @@ async function main() {
       },
     });
   }
+  const spaces = [
+    {
+      name: "Study Room 1",
+      description: "Quiet private study room",
+      capacity: 4,
+    },
+    {
+      name: "Study Room 2",
+      description: "Group study room",
+      capacity: 6,
+    },
+    {
+      name: "Computer Lab",
+      description: "Room with computer workstations",
+      capacity: 20,
+    },
+    {
+      name: "Meeting Room",
+      description: "Room for meetings and discussions",
+      capacity: 10,
+    },
+  ];
 
+  for (const space of spaces) {
+    await prisma.space.upsert({
+      where: { name: space.name },
+      update: {
+        description: space.description,
+        capacity: space.capacity,
+      },
+      create: space,
+    });
+  }
+
+  console.log(`Spaces: ${spaces.length}`);
   console.log("Database seeded successfully!");
   console.log(`Genres: ${genres.length}`);
   console.log(`Books: ${books.length}`);

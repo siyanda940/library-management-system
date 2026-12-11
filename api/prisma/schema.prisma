@@ -13,13 +13,29 @@ enum Role {
   LIBRARIAN
 }
 
+enum BorrowStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  BORROWED
+  RETURNED
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
 model User {
-  id        String   @id @default(cuid())
-  name      String
-  email     String   @unique
-  password  String
-  role      Role     @default(PATRON)
-  createdAt DateTime @default(now())
+  id             String          @id @default(cuid())
+  name           String
+  email          String          @unique
+  password       String
+  role           Role            @default(PATRON)
+  createdAt      DateTime        @default(now())
+  borrowRequests BorrowRequest[]
+  bookings       Booking[]
 }
 
 model Genre {
@@ -31,18 +47,62 @@ model Genre {
 }
 
 model Book {
-  id          String   @id @default(cuid())
-  title       String
-  author      String
-  isbn        String   @unique
+  id             String          @id @default(cuid())
+  title          String
+  author         String
+  isbn           String          @unique
+  description    String?
+  publishedAt    Int?
+  available      Boolean         @default(true)
+  genreId        String
+  genre          Genre           @relation(fields: [genreId], references: [id], onDelete: Restrict)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  totalCopies    Int             @default(1)
+  borrowRequests BorrowRequest[]
+}
+
+model BorrowRequest {
+  id         String       @id @default(cuid())
+  userId     String
+  bookId     String
+  status     BorrowStatus @default(PENDING)
+  requestedAt DateTime    @default(now())
+  dueDate    DateTime
+  returnedAt DateTime?
+  fineAmount Float        @default(0)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book Book @relation(fields: [bookId], references: [id], onDelete: Restrict)
+
+  @@index([userId])
+  @@index([bookId])
+  @@index([status])
+}
+
+model Space {
+  id          String    @id @default(cuid())
+  name        String    @unique
   description String?
-  publishedAt Int?
-  available   Boolean  @default(true)
+  capacity    Int       @default(1)
+  isActive    Boolean   @default(true)
+  bookings    Booking[]
+  createdAt   DateTime  @default(now())
+}
 
-  genreId     String
-  genre       Genre    @relation(fields: [genreId], references: [id], onDelete: Restrict)
+model Booking {
+  id        String        @id @default(cuid())
+  userId    String
+  spaceId   String
+  startAt   DateTime
+  endAt     DateTime
+  status    BookingStatus @default(PENDING)
+  createdAt DateTime      @default(now())
 
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  totalCopies Int @default(1)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  space Space @relation(fields: [spaceId], references: [id], onDelete: Restrict)
+
+  @@index([userId])
+  @@index([spaceId, startAt, endAt])
+  @@index([status])
 }
