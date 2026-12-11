@@ -10,7 +10,7 @@ function SpaceBookingPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setMessage('Your booking request has been recorded.');
+    setMessage('Booking form submitted successfully! (Demo only)');
   };
 
   return (
